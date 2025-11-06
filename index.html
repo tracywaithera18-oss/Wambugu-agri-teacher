@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wambugu Agribusiness Advisor</title>
+  <style>
+    :root {
+      --accent:#2ecc71;
+      --accent2:#1b5e20;
+      --bg:#f0fff4;
+      --card:#ffffff;
+      --muted:#388e3c;
+      --gradient:linear-gradient(135deg,#81c784,#2e7d32);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:#1b5e20;overflow-x:hidden;}
+    .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
+    .sidebar{background:var(--gradient);padding:20px;display:flex;flex-direction:column;gap:16px;color:white;position:sticky;top:0;}
+    .logo{font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px;}
+    .sidebar button{background:rgba(255,255,255,0.15);border:none;color:white;font-weight:600;padding:10px 14px;border-radius:10px;text-align:left;cursor:pointer;transition:all .3s ease;}
+    .sidebar button:hover{background:rgba(255,255,255,0.3);transform:translateX(4px);}
+    header{padding:20px;background:white;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+    main{padding:30px;overflow:auto;position:relative;}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08);margin-bottom:25px;opacity:0;transform:translateX(100%);transition:all .6s ease;position:absolute;top:0;left:0;width:100%;}
+    .card.active{opacity:1;transform:translateX(0);position:relative;}
+    .hero{background:url('https://wambuguapples.co.ke/wp-content/uploads/2022/11/wambugu-apples-farm.jpg') center/cover;border-radius:14px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font-size:32px;font-weight:700;text-shadow:0 3px 6px rgba(0,0,0,0.5);margin-bottom:20px;position:relative;overflow:hidden;}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.3);}
+    .hero h2{position:relative;z-index:2;font-size:36px;text-align:center;}
+    .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px;}
+    .diagram-grid img{border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:transform .3s ease;}
+    .diagram-grid img:hover{transform:scale(1.05);}
+    .progress-bar{height:20px;background:#c8e6c9;border-radius:10px;margin-top:10px;overflow:hidden;}
+    .progress-fill{height:100%;width:0;background:var(--gradient);transition:width .5s ease;}
+    .module-detail{margin-top:15px;}
+    .module-detail h3{color:var(--accent);}
+    .talk-box{background:#e8f5e9;border-left:6px solid var(--accent2);padding:20px;border-radius:10px;margin-top:20px;font-style:italic;box-shadow:0 4px 10px rgba(0,0,0,0.1);animation:fadeIn 2s ease forwards;}
+    .talk-title{font-weight:bold;color:var(--muted);font-style:normal;}
+    .advisor-chat{margin-top:10px;padding:15px;background:#dcedc8;border-radius:10px;box-shadow:inset 0 0 8px rgba(0,0,0,0.05);}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">🌿 Wambugu</div>
+      <button id="homeBtn">🏠 Home</button>
+      <button id="modulesBtn">📘 Modules</button>
+      <button id="progressBtn">📊 My Progress</button>
+      <button id="shopBtn">🛒 Shop</button>
+      <button id="articlesBtn">📰 Articles</button>
+      <button id="contactBtn">📞 Contact</button>
+    </aside>
+
+    <div>
+      <header><h1 style="color:var(--accent2)">Wambugu Agribusiness Advisor</h1></header>
+      <main>
+        <section class="card active" id="homeSection">
+          <div class="hero"><h2>Empowering Farmers Beyond Apples 🍎</h2></div>
+          <p>Welcome to <strong>Wambugu Agribusiness Advisor!</strong> This is your all-in-one guide for smart farming, modern agribusiness ideas, and sustainable agricultural solutions inspired by Wambugu Farms.</p>
+          <div class="diagram-grid">
+            <img src="https://wambuguapples.co.ke/wp-content/uploads/2023/01/apple-orchard.jpg" alt="Apple orchard">
+            <img src="https://wambuguapples.co.ke/wp-content/uploads/2023/01/avocado-tree.jpg" alt="Avocado tree">
+            <img src="https://wambuguapples.co.ke/wp-content/uploads/2023/01/macadamia-nuts.jpg" alt="Macadamia nuts">
+            <img src="https://wambuguapples.co.ke/wp-content/uploads/2023/01/value-addition.jpg" alt="Value addition">
+          </div>
+          <div class="talk-box">
+            <div class="talk-title">💬 Wambugu Talk – Your Smart Agri Advisor</div>
+            <div class="advisor-chat" id="advisorChat">👩‍🌾 Hello farmer! I’m your virtual guide. Ask me anything about soil care, irrigation, or crop choice and I’ll offer the best Wambugu advice.</div>
+          </div>
+        </section>
+
+        <section class="card" id="modulesSection">
+          <h2 style="color:var(--accent2)">Modules</h2>
+          <p>Dive deeper into each farming area with rich multimedia lessons, practical steps, and Wambugu’s proven techniques.</p>
+          <div class="module-detail">
+            <h3>🍏 Apple Farming Mastery</h3>
+            <p>Master tropical apple cultivation. Learn land preparation, grafting techniques, irrigation scheduling, pest control, and marketing strategies for profitability.</p>
+          </div>
+          <div class="module-detail">
+            <h3>🥑 Avocado Excellence</h3>
+            <p>Learn Hass and Fuerte avocado production — from seed selection and nursery setup to export-grade packaging and international standards compliance.</p>
+          </div>
+          <div class="module-detail">
+            <h3>🌰 Macadamia Agribusiness</h3>
+            <p>Gain insights into macadamia value addition, shelling technology, and cooperative export strategies.</p>
+          </div>
+          <div class="module-detail">
+            <h3>🍈 Dragon Fruit & Pomegranate Farming</h3>
+            <p>Explore modern orchard setups, trellising designs, organic nutrition, and agritourism opportunities using Wambugu innovation.</p>
+          </div>
+        </section>
+
+        <section class="card" id="progressSection">
+          <h2 style="color:var(--accent2)">My Progress</h2>
+          <p>Track your journey and see how close you are to becoming a Wambugu-certified Agripreneur!</p>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <p id="progressPercent">Progress: 0%</p>
+        </section>
+
+        <section class="card" id="shopSection">
+          <h2 style="color:var(--accent2)">Shop</h2>
+          <p>Visit our <a href="https://wambuguapples.co.ke/shop/" target="_blank">online shop</a> to order seedlings, training kits, and farm supplies.</p>
+        </section>
+
+        <section class="card" id="articlesSection">
+          <h2 style="color:var(--accent2)">Articles & Insights</h2>
+          <p>Get inspired by stories, tips, and interviews from successful farmers who applied Wambugu’s methods.</p>
+          <ul>
+            <li><a href="https://wambuguapples.co.ke/blog/" target="_blank">Visit Wambugu Blog</a></li>
+          </ul>
+        </section>
+
+        <section class="card" id="contactSection">
+          <h2 style="color:var(--accent2)">Contact Us</h2>
+          <p>Email: <a href="mailto:info@wambuguapples.co.ke">info@wambuguapples.co.ke</a></p>
+          <p>Website: <a href="https://wambuguapples.co.ke" target="_blank">wambuguapples.co.ke</a></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sections = {
+      home: document.getElementById('homeSection'),
+      modules: document.getElementById('modulesSection'),
+      progress: document.getElementById('progressSection'),
+      shop: document.getElementById('shopSection'),
+      articles: document.getElementById('articlesSection'),
+      contact: document.getElementById('contactSection')
+    };
+
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+    let progress = 0;
+
+    function show(section){
+      Object.values(sections).forEach(s => s.classList.remove('active'));
+      sections[section].classList.add('active');
+    }
+
+    document.getElementById('homeBtn').onclick = () => show('home');
+    document.getElementById('modulesBtn').onclick = () => show('modules');
+    document.getElementById('progressBtn').onclick = () => show('progress');
+    document.getElementById('shopBtn').onclick = () => show('shop');
+    document.getElementById('articlesBtn').onclick = () => show('articles');
+    document.getElementById('contactBtn').onclick = () => show('contact');
+
+    setInterval(()=>{
+      progress = Math.min(progress + 5, 100);
+      progressFill.style.width = progress + '%';
+      progressPercent.textContent = 'Progress: ' + progress + '%';
+    },4000);
+  </script>
+</body>
+</html>
